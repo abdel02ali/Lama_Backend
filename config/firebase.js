@@ -1,5 +1,6 @@
 // utils/firebaseAdmin.js
 const admin = require("firebase-admin");
+require("dotenv").config();
 
 const getFirebaseConfig = () => {
   // En production, utiliser les variables d'environnement
