@@ -1,7 +1,13 @@
-// app.js
+// app.js - Vercel optimized
 const express = require('express');
 const cors = require('cors');
-const router = require('./router'); // This imports router.js
+
+// Import routes directly
+const invoiceRoutes = require('./routes/invoiceRoutes');
+const productRoutes = require('./routes/productRoutes');
+const clientRoutes = require('./routes/clientRoutes');
+const dashboardRoutes = require('./routes/dashboardRoutes'); 
+
 
 const app = express();
 
@@ -9,10 +15,30 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Use the router for all API routes
-app.use('/api', router);
+// Routes
+app.use('/api/invoices', invoiceRoutes);
+app.use('/api/products', productRoutes);
+app.use('/api/clients', clientRoutes);
+app.use('/api/dashboard', dashboardRoutes); 
 
-// Handle 404 errors
+// Health check
+app.get('/api/health', (req, res) => {
+  res.json({ 
+    status: 'OK', 
+    message: 'API is running on Vercel',
+    timestamp: new Date().toISOString()
+  });
+});
+
+// Root endpoint
+app.get('/api', (req, res) => {
+  res.json({ 
+    message: 'Lama Gest API',
+    version: '1.0.0'
+  });
+});
+
+// 404 handler
 app.use('*', (req, res) => {
   res.status(404).json({
     success: false,
@@ -20,18 +46,22 @@ app.use('*', (req, res) => {
   });
 });
 
-// Error handling middleware
+// Error handler
 app.use((error, req, res, next) => {
-  console.error('🚨 Server error:', error);
+  console.error('Error:', error);
   res.status(500).json({
     success: false,
     message: 'Internal server error'
   });
 });
 
-const PORT = process.env.PORT || 3000;
+// Export for Vercel
+module.exports = app;
 
-app.listen(PORT, () => {
-  console.log(`🚀 Lama Gest Server running on port ${PORT}`);
-  console.log(`📊 Environment: ${process.env.NODE_ENV || 'development'}`);
-});
+// Local development
+if (require.main === module) {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    console.log(`Local server running on port ${PORT}`);
+  });
+}
