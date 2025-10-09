@@ -3,6 +3,7 @@
 .env
 .env.local
 .env.production
+node_modules/
 
 # Firebase secrets
 serviceAccount.json
