@@ -1,5 +1,5 @@
 
-import { db } from "../config/firebase.js";
+const { db } = require("../config/firebase");
 const collection = db.collection("clients");
 
 exports.createClient = async (data) => {

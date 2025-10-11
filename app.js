@@ -1,13 +1,7 @@
-// app.js - Vercel optimized
+// app.js - Use router.js
 const express = require('express');
 const cors = require('cors');
-
-// Import routes directly
-const invoiceRoutes = require('./routes/invoiceRoutes');
-const productRoutes = require('./routes/productRoutes');
-const clientRoutes = require('./routes/clientRoutes');
-const dashboardRoutes = require('./routes/dashboardRoutes'); 
-
+const router = require('./router'); // Import the router
 
 const app = express();
 
@@ -15,28 +9,8 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Routes
-app.use('/api/invoices', invoiceRoutes);
-app.use('/api/products', productRoutes);
-app.use('/api/clients', clientRoutes);
-app.use('/api/dashboard', dashboardRoutes); 
-
-// Health check
-app.get('/api/health', (req, res) => {
-  res.json({ 
-    status: 'OK', 
-    message: 'API is running on Vercel',
-    timestamp: new Date().toISOString()
-  });
-});
-
-// Root endpoint
-app.get('/api', (req, res) => {
-  res.json({ 
-    message: 'Lama Gest API',
-    version: '1.0.0'
-  });
-});
+// Use the router for all API routes
+app.use('/api', router);
 
 // 404 handler
 app.use('*', (req, res) => {
