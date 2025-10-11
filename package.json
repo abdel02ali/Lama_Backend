@@ -2,7 +2,6 @@
   "name": "lama-gest-backend",
   "version": "1.0.0",
   "main": "app.js",
-
   "scripts": {
     "start": "node app.js"
   },
@@ -17,9 +16,10 @@
   "description": "Backend API for Lama Gest inventory management app",
   "dependencies": {
     "cors": "^2.8.5",
+    "debug": "^4.3.7",
     "express": "^4.21.1",
     "firebase-admin": "^12.0.0",
-    "debug": "^4.3.7"
+    "router": "^2.2.0"
   },
   "engines": {
     "node": ">=18.0.0"
